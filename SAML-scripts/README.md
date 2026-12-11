@@ -2,7 +2,7 @@
 
 > **Disclaimer:** This documentation is community-compiled based on testing and research. If something does not work or you encounter uncertainty, always refer to the official CyberArk documentation: https://docs.cyberark.com/identity/latest/en/content/resources/_topnav/cc_home.htm
 
-There are two distinct SAML scripting contexts in CyberArk Identity. They serve different purposes and are configured in different places.
+There are two distinct SAML scripting contexts in CyberArk Identity. They serve different purposes and are configured in different places. A third, closely related context — the WS-Fed Advanced script — also builds a SAML assertion and is covered at the end.
 
 ---
 
@@ -58,6 +58,7 @@ readContent(request)    // execute request, return response body as string
 **Global variables:**
 - `ApplicationUrl` / `ServiceUrl` — Assertion Consumer Service URL
 - `Issuer` — Entity ID
+- `UserIdentifier` — synonym for `LoginUser.Username` (the mapped account name)
 - `AssertionConsumerServiceURL` / `AssertionConsumerServiceIndex`
 
 **Assertion-set methods:**
@@ -81,6 +82,41 @@ readContent(request)    // execute request, return response body as string
 | `setSubjectConfirmationMethod(uri)` | SAML confirmation method URI |
 
 **File:** [`saml-response-example.js`](saml-response-example.js)
+
+---
+
+### 3. WS-Fed Advanced Script
+**Purpose:** Builds the SAML assertion carried inside the WS-Federation Request Security Token Response (RSTR) for custom WS-Fed applications (for example RDWeb). The default script does not work as-is; you must edit it.
+
+**Entry point:**
+> Apps > [Custom WS-Fed App] > Advanced
+
+**Available objects:** `LoginUser` (`Username`, `Get()`, `GroupNames`, `EffectiveGroupNames`, `GroupDNs`, `EffectiveGroupDNs`), `Application.Get()`, plus the globals `Issuer`, `ServiceUrl`, `UserIdentifier`.
+
+**Required functions** (most are pre-filled from Application Settings):
+
+| Function | Purpose |
+|--------|---------|
+| `setVersion('1')` | SAML version inside the RSTR: `"1"` or `"2"` (default 2) |
+| `setIssuer(Issuer)` | Issuer |
+| `setSubjectName(LoginUser.Username)` | Assertion subject |
+| `setAudience(url)` / `setRecipient(url)` | Audience and recipient |
+| `setSignatureType('Assertion')` | Sign `"Response"` (whole RSTR, default) or `"Assertion"` only |
+| `setServiceUrl(ServiceUrl)` | TARGET form field value when posting the RSTR |
+| `setHttpDestination(ServiceUrl)` | URL the RSTR is posted to |
+
+**Claim functions used in WS-Fed scripts:**
+
+| Function | Purpose |
+|--------|---------|
+| `setClaim(name, value)` | Add a claim (e.g. `EmailAddress`) |
+| `setCustomAttribute(name, namespace, value)` | Add an attribute with an explicit claim namespace |
+| `addSubjectToAttrStatement("True")` | Repeat the subject inside the attribute statement |
+| `setAuthenticationMethod(uri)` | e.g. `urn:federation:authentication:windows` |
+
+**Test:** Click **Test** and select a user to see the SSO token and the script trace.
+
+**File:** [`ws-fed-rdweb-example.js`](ws-fed-rdweb-example.js)
 
 ---
 

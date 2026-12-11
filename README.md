@@ -15,6 +15,10 @@ A reference for engineers deciding which scripting context to use and why.
 | Assign users to a role based on attributes | **Dynamic Role script** | [dynamic-role-scripts/](dynamic-role-scripts/README.md) |
 | Control app access, apply MFA, run SQL | **Application Policy script** | [policy-scripts/](policy-scripts/README.md) |
 | Customize SAML token claims | **SAML script** | [SAML-scripts/](SAML-scripts/README.md) |
+| Build the assertion for a WS-Fed app (e.g. RDWeb) | **WS-Fed Advanced script** | [SAML-scripts/](SAML-scripts/README.md#3-ws-fed-advanced-script) |
+| Add claims/headers to OIDC or OAuth2 tokens | **OIDC / OAuth2 Custom Logic** | [oidc-scripts/](oidc-scripts/README.md) |
+| Fill a web login form for SSO | **Browser Extension (advanced) script** | [browser-extension-scripts/](browser-extension-scripts/README.md) |
+| Verify and approve self-service sign-ups | **Identity Verification script** | [identity-verification-scripts/](identity-verification-scripts/README.md) |
 
 ---
 
@@ -255,6 +259,27 @@ setNameFormat(format)              // NameID Format (SAML 2.0 only)
 **Examples:** [SAML-scripts/](SAML-scripts/README.md)
 **Official docs:** https://docs.cyberark.com/identity/latest/en/content/applications/appsscriptref/samlcustscript.htm
 
+#### WS-Fed Advanced Script
+
+Custom WS-Fed apps use a closely related script that builds the SAML assertion inside the RSTR. It uses the same `LoginUser` object, plus `setClaim()`, `setCustomAttribute()` and `addSubjectToAttrStatement()`.
+
+**Entry point:**
+> Apps > [Custom WS-Fed App] > Advanced
+
+**Example:** [SAML-scripts/ws-fed-rdweb-example.js](SAML-scripts/ws-fed-rdweb-example.js)
+
+---
+
+### 4. Other Scripting Contexts
+
+These contexts are smaller and more specialised. Each one has its own folder with a reference and an example.
+
+| Context | What it does | Entry point | Folder |
+|---|---|---|---|
+| **OIDC / OAuth2 Custom Logic** | Adds claims (`setClaim`, `setClaimArray`) and JWT headers to ID/access tokens. Can read `Scopes`, `AuthAdditionalParams`, `TenantData` | OIDC: Apps > [App] > Tokens > Custom Logic · OAuth2 Server: Apps > [App] > Advanced | [oidc-scripts/](oidc-scripts/README.md) |
+| **Browser Extension (advanced)** | Tells the browser extension how to fill a username/password login form (`loginData.addField`). Can branch on `WebBrowserType` | Apps > [Browser Extension (advanced) App] > Advanced | [browser-extension-scripts/](browser-extension-scripts/README.md) |
+| **Identity Verification** | Runs on signup API calls: calls an IDV vendor (`createWebRequest`), then `createUser()` or `createUserForSignupApproval()` | Settings > Users > Identity Verification | [identity-verification-scripts/](identity-verification-scripts/README.md) |
+
 ---
 
 ## Comparison Table
@@ -316,6 +341,9 @@ For the full list, see the Appendix in [dynamic-role-scripts/README.md](dynamic-
 - [Dynamic Role Scripts — dynamic-role-scripts/](dynamic-role-scripts/README.md)
 - [Application Policy Scripts — policy-scripts/](policy-scripts/README.md)
 - [SAML Scripts — SAML-scripts/](SAML-scripts/README.md)
+- [OIDC / OAuth2 Custom Claims Scripts — oidc-scripts/](oidc-scripts/README.md)
+- [Browser Extension (advanced) Scripts — browser-extension-scripts/](browser-extension-scripts/README.md)
+- [Identity Verification Scripts — identity-verification-scripts/](identity-verification-scripts/README.md)
 
 ### Official CyberArk Docs
 - [Dynamic Roles](https://docs.cyberark.com/identity/latest/en/content/coreservices/getstarted/create-roles.htm#tabset-1-tab-2)

@@ -45,7 +45,7 @@ User.Uuid                      // User's UUID
 User.Username                  // Username
 User.DisplayName               // Display name
 User.Mail                      // Email address
-User.UserType                  // "CUS" (Cloud), "AD", "FDS", "LDAP"
+User.UserType                  // "CUS" (Cloud), "AD", "LDAP", "AAD" (Azure AD), "GDS" (Google), "FDS"
 User.DirectoryServiceUuid      // Directory service UUID
 User.RiskLevel                 // "No Risk", "Low", "Medium", "High", "Unknown"
 User.IsIdentityCookiePresent   // Boolean
@@ -208,7 +208,17 @@ if (userStatus === "Invited") {
 ### Active Directory (`UserType: 'AD'`)
 - Standard AD attributes: `distinguishedname`, `samaccountname`
 - Access via: `User.Get('distinguishedname')`
-- Use DN for OU membership checks
+- Use DN for OU membership checks (there is no dedicated OU method)
+- Custom (underscore) attributes are **not** supported for AD users
+
+### LDAP (`UserType: 'LDAP'`)
+- Users from LDAPProxy / LDAPProxy2 directory services
+- Available attributes depend on what the LDAP connector is configured to sync
+
+### Federated directories (`UserType: 'AAD'` or `'GDS'`)
+- `AAD` = Azure Active Directory, `GDS` = Google Directory Service
+- Available attributes depend on the federation configuration
+- Example: [`dynamic-role-aad-users.js`](dynamic-role-aad-users.js)
 
 ---
 
