@@ -19,6 +19,7 @@ Ready-to-use Dynamic Role scripts. Paste any of these into the Dynamic Role scri
 | [`dynamic-role-blank-property.js`](dynamic-role-blank-property.js) | Match users where a property is absent/null/blank | — |
 | [`dynamic-role-dump-attributes.js`](dynamic-role-dump-attributes.js) | Dump all attribute names visible to Dynamic Roles | — |
 | [`dynamic-role-by-ou.js`](dynamic-role-by-ou.js) | Match AD users by Organizational Unit (OU) | Kevin Creason |
+| [`dynamic-role-alternate-email.js`](dynamic-role-alternate-email.js) | Match users with no primary email but an alternate email set (AD + CUS) | Kevin Creason |
 
 ## How to Use This Script
 
